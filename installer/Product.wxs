@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="WingetHello"
+    Manufacturer="lpourmoment-dot"
+    Version="1.0.0"
+    UpgradeCode="8cc21132-4a50-46cc-b27f-6724e00f0600"
+    Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of WingetHello is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="MainFeature" Title="WingetHello" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <StandardDirectory Id="ProgramFilesFolder">
+      <Directory Id="INSTALLFOLDER" Name="WingetHello" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="WingetHello" />
+    </StandardDirectory>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**" />
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="6ac12ed9-6c70-4d12-a8ed-b7f4a74f1c3c">
+      <Shortcut Id="ApplicationStartMenuShortcut"
+                Name="WingetHello"
+                Description="Hello from GitHub + WinGet!"
+                Target="[INSTALLFOLDER]WingetHello.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="CleanUpShortCut" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\lpourmoment-dot\WingetHello" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>
